@@ -1,0 +1,117 @@
+--- a/NEXT-WAVE-V4/wave_v4_shadow.py
++++ b/NEXT-WAVE-V4/wave_v4_shadow.py
+@@ -2,7 +2,8 @@
+ from __future__ import annotations
+ import argparse, hashlib, json, math, os, re, sqlite3, struct, sys, time
+ from pathlib import Path
+-from contextlib import contextmanager, closing
++from contextlib import contextmanager, closing, nullcontext
++import wave_v4_local_guard as local_proof
+ from urllib.parse import urlsplit
+ ROOT = Path(__file__).resolve().parent
+ BASELINE = ROOT.parent/"app"/"data"/"historical-exclusions-2043.json"
+@@ -18,6 +19,7 @@
+ HEX=re.compile(r"[0-9a-f]{64}\Z")
+ SCHEMA="""
+ CREATE TABLE generation(singleton INTEGER PRIMARY KEY CHECK(singleton=1),manifest_sha TEXT NOT NULL,space_id TEXT NOT NULL,fingerprint_json TEXT NOT NULL,row_count INTEGER NOT NULL,fixture INTEGER NOT NULL,created_at INTEGER NOT NULL);
++CREATE TABLE local_review_bindings(job_id INTEGER PRIMARY KEY,linkage_json TEXT NOT NULL,linkage_sha TEXT NOT NULL);
+ CREATE TABLE recording(recording_id TEXT PRIMARY KEY,yandex_id TEXT UNIQUE,audio_sha TEXT UNIQUE NOT NULL,source_id TEXT NOT NULL,source_version TEXT NOT NULL,provider TEXT NOT NULL,current_provider TEXT NOT NULL,current_source_id TEXT NOT NULL,rights_ref TEXT NOT NULL,decision_ref TEXT NOT NULL,provenance_ref TEXT NOT NULL,decision_json TEXT NOT NULL,decision_sha TEXT NOT NULL,rights_expiry INTEGER NOT NULL,job_id INTEGER UNIQUE NOT NULL,result_sha TEXT UNIQUE NOT NULL,receipt_json TEXT NOT NULL,vector BLOB NOT NULL CHECK(length(vector)=2048),vector_sha TEXT NOT NULL,traits_json TEXT NOT NULL CHECK(length(traits_json)<=24576),traits_sha TEXT NOT NULL,UNIQUE(provider,source_id,source_version));
+ """
+ FINGERPRINT_FIELDS={"model_id","strategy","segmentation_version","analyze_sha256","acoustic_traits_sha256","pipeline_sha256","extractor_config_sha256","model_config_sha256","model_weights_sha256","ffmpeg_sha256","runtime_versions","truncation","padding","windows","aggregation","precision","batch_policy"}
+@@ -157,11 +159,21 @@
+         check(c.execute("PRAGMA quick_check").fetchone()[0]=="ok","generation_integrity")
+         meta=c.execute("SELECT manifest_sha,space_id,row_count,fixture FROM generation").fetchone()
+         check(meta[3]==int(fixture) and c.execute("SELECT count(*) FROM recording").fetchone()[0]==meta[2],"generation_count")
++        if not fixture:
++            check(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='local_review_bindings'").fetchone() is not None,"local_proof_generation_required")
++            check(c.execute("SELECT count(*) FROM local_review_bindings").fetchone()[0]==meta[2],"local_review_count")
++            if deep:
++                for jid,text,sha in c.execute("SELECT job_id,linkage_json,linkage_sha FROM local_review_bindings"):
++                    obj=json.loads(text)
++                    check(digest(text.encode("ascii"))==sha and obj.get("status")=="review_only" and obj.get("player_grant") is False and obj.get("playback_review_required") is True,"local_review_identity")
++                    check(c.execute("SELECT 1 FROM recording WHERE job_id=? AND recording_id=? AND audio_sha=? AND result_sha=?",(jid,obj["recording_id"],obj["sha256"],obj["result_sha256"])).fetchone() is not None,"local_review_job")
+         if deep:
+             for v,vs,t,ts,d,ds in c.execute("SELECT vector,vector_sha,traits_json,traits_sha,decision_json,decision_sha FROM recording"):
+                 check(digest(v)==vs and digest(t.encode("ascii"))==ts and digest(d.encode("ascii"))==ds and abs(math.hypot(*struct.unpack("<512f",v))-1)<=.001,"stored_row")
+     return {"manifest_sha":meta[0],"space_id":meta[1],"count":meta[2]}
+-def build(snapshot,approval,expected,decision_path,exclusion_path,review_path,*,fixture=False):
++def build(snapshot,approval,expected,decision_path,exclusion_path,review_path,*,fixture=False,local_proof_snapshot=None,local_proof_sha256=None):
++    if not fixture:
++        check(local_proof_snapshot is not None and hex64(local_proof_sha256),"local_execution_proof_required")
+     store=store_dir(ROOT/("fixture-store" if fixture else "shadow-store"),fixture)
+     m=read_manifest(approval,expected,fixture);x=approved_exclusions(exclusion_path,m);approved_review(review_path,m)
+     check(file_sha(path_safe(snapshot))==m["snapshot_sha256"],"snapshot_digest")
+@@ -173,11 +185,23 @@
+         if prev and prev["name"]==name:
+             info=inspect_db(dest,prev["sha256"],fixture)
+             check(info["manifest_sha"]==expected and info["space_id"]==m["space_id"] and info["count"]==m["count"],"idempotency_conflict")
++            # Older shadow builds could publish without execution proof. Never
++            # treat an already-existing generation as proof-qualified blindly.
++            if not fixture:
++                count=0;now=int(time.time())
++                with closing(source_ro(snapshot,False)) as src, local_proof.open_local_proofs(local_proof_snapshot,local_proof_sha256) as proof:
++                    for d in decisions(decision_path,m):
++                        check(type(d["job_id"]) is int and d["job_id"]>0 and count<m["count"],"decision_count")
++                        r=src.execute(SQL,(d["job_id"],)).fetchone()
++                        validate_row(r,d,m,x,now)
++                        local_proof.verify_local_result(proof,r,d,m,now);count+=1
++                check(count==m["count"] and file_sha(snapshot)==m["snapshot_sha256"] and file_sha(decision_path)==m["decisions_sha256"],"idempotency_proof_count")
+             return dict(info,state="already_current")
+         check(not dest.exists(),"generation_exists_review_required")
+         tmp=store/("building-"+expected+".sqlite");check(not tmp.exists(),"interrupted_build_review_required")
+         now=int(time.time());count=0
+-        with closing(source_ro(snapshot,fixture)) as src:
++        proof_context=nullcontext(None) if fixture else local_proof.open_local_proofs(local_proof_snapshot,local_proof_sha256)
++        with closing(source_ro(snapshot,fixture)) as src, proof_context as proof:
+             with closing(sqlite3.connect(tmp)) as c:
+                 c.execute("PRAGMA synchronous=FULL");c.execute("PRAGMA journal_mode=DELETE")
+                 c.executescript(SCHEMA+f"PRAGMA application_id={FIXTURE_APP_ID if fixture else APP_ID};PRAGMA user_version=1;")
+@@ -187,6 +211,11 @@
+                         check(type(d["job_id"]) is int and d["job_id"]>0 and count<m["count"],"decision_count")
+                         r=src.execute(SQL,(d["job_id"],)).fetchone()
+                         vals=validate_row(r,d,m,x,now)
++                        if not fixture:
++                            attestation=local_proof.verify_local_result(proof,r,d,m,now)
++                            link=local_proof.review_only_linkage(json.loads(r["manifest_json"]),json.loads(r["receipt_json"]),attestation)
++                            link_text=json_text(link)
++                            c.execute("INSERT INTO local_review_bindings VALUES(?,?,?)",(r["job_id"],link_text,digest(link_text.encode("ascii"))))
+                         c.execute("INSERT INTO recording VALUES("+",".join("?"*21)+")",vals);count+=1
+                     check(count==m["count"],"decision_count")
+                     c.execute("INSERT INTO generation VALUES(1,?,?,?,?,?,?)",(expected,m["space_id"],json_text(m["fingerprint"]),count,int(fixture),now))
+@@ -195,6 +224,7 @@
+                     c.rollback();raise
+         # Hash all authoritative inputs again to detect changes during import.
+         check(file_sha(snapshot)==m["snapshot_sha256"] and file_sha(decision_path)==m["decisions_sha256"] and file_sha(exclusion_path)==m["exclusions_sha256"] and file_sha(approval)==expected and file_sha(review_path)==m["fingerprint_review_sha256"],"input_changed")
++        if not fixture:check(file_sha(local_proof_snapshot)==local_proof_sha256,"local_proof_snapshot_changed")
+         sha=file_sha(tmp);info=inspect_db(tmp,sha,fixture,True)
+         os.replace(tmp,dest)
+         pointer_obj={"name":name,"sha256":sha,"space_id":m["space_id"],"count":count,"previous":None if prev is None else {k:prev[k] for k in ("name","sha256","space_id","count")},"fixture":fixture}
+@@ -219,6 +249,13 @@
+         p=pointer(self.store,fixture);check(p is not None,"no_generation")
+         self.p=p;self.path=self.store/p["name"];self.info=inspect_db(self.path,p["sha256"],fixture)
+         check(self.info["space_id"]==p["space_id"] and self.info["count"]==p["count"],"pointer_mismatch")
++    def review_bindings(self,after=0,limit=100,now=None):
++        # Explicit read-only reviewed metadata handoff; no playback authorization.
++        check(not self.fixture and type(after) is int and after>=0 and type(limit) is int and 1<=limit<=500,"review_page_bound")
++        now=int(time.time()) if now is None else now
++        with closing(sqlite3.connect(self.path.as_uri()+"?mode=ro&immutable=1",uri=True)) as c:
++            rows=c.execute("SELECT l.job_id,l.linkage_json FROM local_review_bindings l JOIN recording r USING(job_id) WHERE l.job_id>? AND r.rights_expiry>? ORDER BY l.job_id LIMIT ?",(after,now,limit)).fetchall()
++        return {"review_only":True,"requires_separate_player_approval":True,"records":[json.loads(x[1]) for x in rows],"next_cursor":rows[-1][0] if rows else None}
+     def query(self,space_id,vec,k=20,now=None):
+         import numpy as np
+         import heapq
+@@ -239,10 +276,13 @@
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="action",required=True)
+     b=sub.add_parser("build");b.add_argument("--snapshot",required=True);b.add_argument("--approval",required=True);b.add_argument("--approval-sha256",required=True);b.add_argument("--decisions",required=True);b.add_argument("--exclusions",required=True);b.add_argument("--fingerprint-review",required=True);b.add_argument("--confirm-offline-shadow",action="store_true",required=True)
++    b.add_argument("--local-proof-snapshot",required=True);b.add_argument("--local-proof-sha256",required=True)
+     sub.add_parser("inspect");sub.add_parser("rollback")
++    links=sub.add_parser("review-links");links.add_argument("--after",type=int,default=0);links.add_argument("--limit",type=int,default=100);links.add_argument("--confirm-metadata-only",action="store_true",required=True)
+     a=p.parse_args()
+-    if a.action=="build": out=build(a.snapshot,a.approval,a.approval_sha256,a.decisions,a.exclusions,a.fingerprint_review)
++    if a.action=="build": out=build(a.snapshot,a.approval,a.approval_sha256,a.decisions,a.exclusions,a.fingerprint_review,local_proof_snapshot=a.local_proof_snapshot,local_proof_sha256=a.local_proof_sha256)
+     elif a.action=="inspect":out=ShadowIndex().info
++    elif a.action=="review-links":out=ShadowIndex().review_bindings(a.after,a.limit)
+     else:out=rollback()
+     print(json_text(out))
+ if __name__=="__main__":main()

@@ -1,0 +1,296 @@
+{
+  "schema": 4,
+  "product": "FreeDom-Analyzer-V4",
+  "files": [
+    {
+      "path": "START.bat",
+      "sha256": "c14bb0ab77d7c3e96e1b73a7c67295746ad1a69eaa7a93a047a8f3eefb2fff5d",
+      "bytes": 170
+    },
+    {
+      "path": "DIAGNOSTICS.bat",
+      "sha256": "6ccdfca66c29654c30d9bc82d6c85e431f4aebf1c5a0fe998f2d372e6c419100",
+      "bytes": 160
+    },
+    {
+      "path": "README-RU.md",
+      "sha256": "dd7d750f664c23b130e253d5a117d50a388ed5a541e34d502ce600df04a1519f",
+      "bytes": 7857
+    },
+    {
+      "path": "app/data/catalog-baseline.json",
+      "sha256": "b0bf380368cf1d8f864bac371cdcd672a4c25d3253a19c53955bc6dc4d6f8bd2",
+      "bytes": 491
+    },
+    {
+      "path": "app/data/historical-exclusions-2043.json",
+      "sha256": "a31fefb993d720c741b313be22e0861e9f82c306d52556de762cdb367669834d",
+      "bytes": 303366
+    },
+    {
+      "path": "app/data/LICENSED-TEST-CANDIDATES-METADATA.json",
+      "sha256": "0ee33270042fe2cc61564e41baef7530b7b2870a90058b6acd6dea29d8d285ba",
+      "bytes": 157838
+    },
+    {
+      "path": "app/data/licensed-test-verified-1.json",
+      "sha256": "67f94d319c7e9a0065923dd13c1163110a1eb9c7ad2cd8b97252c6aeda023e4e",
+      "bytes": 1107
+    },
+    {
+      "path": "app/data/selection_summary.json",
+      "sha256": "85571154db279fd9de5fc7e06976a7a9fb3901ada0243f93192545e35bfab230",
+      "bytes": 12718
+    },
+    {
+      "path": "app/legacy/benchmark.py",
+      "sha256": "77d6002a8705facfc27aaecb88a26cb5fbf6714696d9589cfe59c11c073484cc",
+      "bytes": 23032
+    },
+    {
+      "path": "app/legacy/connection.example.json",
+      "sha256": "915ff6d3888bacad4a10da982eac02c867e2a6eea9466a9ea0ec87f902885cab",
+      "bytes": 460
+    },
+    {
+      "path": "app/legacy/coordinator.py",
+      "sha256": "978ffb90128aafac59f8447df48b9b8603b5582380411aa608f0d791ec87872d",
+      "bytes": 48222
+    },
+    {
+      "path": "app/legacy/EXTREME-QUALIFIED-PROFILE.json",
+      "sha256": "7e6fbafdc23d5daaa0c6df90b25286ffcb42ee0a6f1faa243d36d77a8b873979",
+      "bytes": 2382
+    },
+    {
+      "path": "app/legacy/pipeline.py",
+      "sha256": "2f375894e3da48fa16b3df36d63951bdf8d4001d4ec5de9186b6021eadaae5d4",
+      "bytes": 63496
+    },
+    {
+      "path": "app/legacy/source_manifest.py",
+      "sha256": "2e00292d41321fd24bd62394803d56a2408068f7e564587ce5392fc2a0fdf9d5",
+      "bytes": 8914
+    },
+    {
+      "path": "app/legacy/sources.py",
+      "sha256": "4a67d2ded353cc92cfe7c0193f43436901f7e0cfe4e0c51e6da88da6f59e7e0a",
+      "bytes": 40723
+    },
+    {
+      "path": "app/legacy/transport.py",
+      "sha256": "9e52cd5586b8e7beb58ac480c6bf59f4c948e7c4cf70ecd53f4999c457dcad02",
+      "bytes": 22518
+    },
+    {
+      "path": "app/legacy/v3_cli.py",
+      "sha256": "461d2bc770f23262ad04a81c236bb1e838f7d5beead224cf6e1d7c5e5ef5d326",
+      "bytes": 23339
+    },
+    {
+      "path": "app/legacy/v3_common.py",
+      "sha256": "60b8fd56811b28290e206459c66377ee4448d50f49565959d71e06c310ad2e31",
+      "bytes": 5198
+    },
+    {
+      "path": "app/legacy/v3_connection.py",
+      "sha256": "4dd447448e57b292e305ea888194cc155266b1a9bb51fbc1e53a63bebf9e0689",
+      "bytes": 12766
+    },
+    {
+      "path": "app/legacy/VENDOR-SHA256.json",
+      "sha256": "12243b4b7350cfc399ebb464fcbb9c7cf5ebfdfc17708a96403c2f9b1f4c607a",
+      "bytes": 995
+    },
+    {
+      "path": "app/v4_app.py",
+      "sha256": "92d1b8c82a5e9fa8f4fe4c3f75946e396f88d5da5812281e780c86325d23b82c",
+      "bytes": 59848
+    },
+    {
+      "path": "app/v4_bootstrap.py",
+      "sha256": "27b66427bc9d33db18c3ba15c646a6b2401af66f118f966f86aa19f96233bfbe",
+      "bytes": 17495
+    },
+    {
+      "path": "app/v4_catalog.py",
+      "sha256": "4166f821d89d3f34a24987f3bcf6080108338b278176d78a62626b2d898efd4c",
+      "bytes": 32095
+    },
+    {
+      "path": "app/v4_diagnostics.py",
+      "sha256": "5aa6748b20511c79c95d9c7d8d31ef4f6852e633f657b643cd6afa523b0a88b5",
+      "bytes": 26117
+    },
+    {
+      "path": "app/v4_engine.py",
+      "sha256": "3bff2232618a125053a04cb654e64d01d674dc803386fdf7b7faebf6dc3bbb09",
+      "bytes": 93091
+    },
+    {
+      "path": "app/v4_launch.ps1",
+      "sha256": "d7838f5a14ef76b4e9748ee9464997cc44fb1cadfe15f2b9ae2b5a1a22d509ea",
+      "bytes": 11013
+    },
+    {
+      "path": "app/v4_transport.py",
+      "sha256": "85d8e874046ba5926b3eec498e64d4b01f13c0ce930c05ebd698e7a38431dea5",
+      "bytes": 6307
+    },
+    {
+      "path": "app/v4_v3_bridge.py",
+      "sha256": "100c9c01802cea088fc1aee9936d88fcce728511c6838a2ef73a803285f6a7fe",
+      "bytes": 14271
+    },
+    {
+      "path": "server/export_wave_catalog_readonly.py",
+      "sha256": "3560d7a550873f08561b63e9b91f6017920191bb4449f68342e1f1fdb0f480f6",
+      "bytes": 6800
+    },
+    {
+      "path": "server/freedom-home-direct-v4.service.example",
+      "sha256": "549740aa9df21ac73e3f093332450c8d3c7207a4ce0631424ca82cc6f37bb281",
+      "bytes": 1310
+    },
+    {
+      "path": "server/v4_coordinator.py",
+      "sha256": "a83a53ea84a48ece587a91823bcd4e94b4d2023cdc6b8d3bb5bd345a7c9e9241",
+      "bytes": 39015
+    },
+    {
+      "path": "server/v4_server.py",
+      "sha256": "f14f835ba3ed0fadaefbe68f23200db11cb8aa74fff4b6a7493231550617f9d1",
+      "bytes": 7819
+    },
+    {
+      "path": "server/v4_server_cli.py",
+      "sha256": "818e8d6b4fab23e2b1a3333de7733936bc252a474affeace45a53f4ab8dbec47",
+      "bytes": 6798
+    },
+    {
+      "path": "docs/V4-FINAL-REPORT.md",
+      "sha256": "52d4ee8ff2ba2a5817a2f271fd11b6918867c02695e87b92cf55cdb58700d3cb",
+      "bytes": 12774
+    },
+    {
+      "path": "docs/V4-PLAYBACK-INTEGRATION.md",
+      "sha256": "fef8f6988f013072698cad534f6b25b8f12685e37aa1326a402abf77d6c0b32a",
+      "bytes": 11804
+    },
+    {
+      "path": "docs/V4-PROTOCOL.md",
+      "sha256": "f05d0644892c058065a9d04845a6d5446993ef1675db97889a7c65a149df684c",
+      "bytes": 17784
+    },
+    {
+      "path": "docs/V4-QA.md",
+      "sha256": "03e99eaf5540395d6179a281a0382cae950006dd6717b11a136c7066f2401c28",
+      "bytes": 8739
+    },
+    {
+      "path": "docs/V4-SERVER-DEPLOY-PLAN.md",
+      "sha256": "00f0d6d1c5a3db0a7e2346c4adedc0859badcdc785deeb0a6370ca5eb479f6be",
+      "bytes": 11418
+    },
+    {
+      "path": "docs/V4-SOURCES-AND-WAVE.md",
+      "sha256": "c576233138a52f151cf3fbaa3f59a9f214de736a41badc2ab819081c482f7663",
+      "bytes": 24815
+    },
+    {
+      "path": "docs/VPS-DISK-AUDIT.md",
+      "sha256": "fb653a1db00d9fe2074f41bb63fd6e222085b7ae4943e19b0ac45d0783e8ecc7",
+      "bytes": 21948
+    },
+    {
+      "path": "tests/test_v4_bootstrap.py",
+      "sha256": "d8096c404b4733578f6a6af217047781670ac5be7fc89b814dfc9515dbbc5f5e",
+      "bytes": 6644
+    },
+    {
+      "path": "tests/test_v4_catalog.py",
+      "sha256": "b6312d686af05b5236243b0840702934263b0b0965bfc75ad67c236d6ca30a26",
+      "bytes": 12579
+    },
+    {
+      "path": "tests/test_v4_catalog_export.py",
+      "sha256": "8f999f3f5994ad1ee795fa76bf67d1f1befefa3fd68bd949009a345e2ab03c4e",
+      "bytes": 2423
+    },
+    {
+      "path": "tests/test_v4_engine.py",
+      "sha256": "0342b8d17f22d28be2d622b2fc934a4b6cb7b53eb2c563e5fc529263afc21279",
+      "bytes": 8629
+    },
+    {
+      "path": "tests/test_v4_integration.py",
+      "sha256": "7de2878d59e57a065e425b9105155bd144aecdf358e42fae4ce6d6e88083d8a2",
+      "bytes": 28028
+    },
+    {
+      "path": "tests/test_v4_server.py",
+      "sha256": "26d37af2f7c214cd37118bcec3e8e14fdf99989fbf8c74b271882c2315bc22e4",
+      "bytes": 12327
+    },
+    {
+      "path": "tests/test_v4_wave_gate.py",
+      "sha256": "269e328d6c7850e4df05eb9b801663478ee5e37407902059d084aa37a46b6cf7",
+      "bytes": 1319
+    },
+    {
+      "path": "app/v4_ssh_route.py",
+      "sha256": "21cc69398d45a1f7105c400ea2cbbb66252a28d8da250437ab72a700a3703de1",
+      "bytes": 15042
+    },
+    {
+      "path": "app/v4_wikimedia_dns.py",
+      "sha256": "4a4f711256106e47aac078726582b5c80962141695a4bfbbbfa89f3932111252",
+      "bytes": 7729
+    },
+    {
+      "path": "app/v4_control_pipeline.py",
+      "sha256": "245abe4c3239e591cb81556ee51790b453fb17da128442ecf0635064304757da",
+      "bytes": 2550
+    },
+    {
+      "path": "app/v4_catalog_snapshot.py",
+      "sha256": "54eb52bdb2ea9de2a1783e25fc57da881917b02f9af9f7faf4bdaddc1025f44b",
+      "bytes": 13142
+    },
+    {
+      "path": "app/data/catalog-snapshot/manifest.json",
+      "sha256": "c37e59139e5d3f98ae04b7d5e15928624bc4f6f9de2d4e8819a3d5f799250e22",
+      "bytes": 546
+    },
+    {
+      "path": "app/data/catalog-snapshot/catalog.jsonl.gz",
+      "sha256": "34e336016486436585d7571438bcdf3ee33ef0323a017919b5f9377f656cd20c",
+      "bytes": 12244997
+    },
+    {
+      "path": "app/v4_inventory.py",
+      "sha256": "5f8dfa836413c2c564f9f74034862eb5b18642bee0a94e8813c2024ace9a6040",
+      "bytes": 24958
+    },
+    {
+      "path": "app/data/catalog-priority/priority-v4.json",
+      "sha256": "054eccf675bf671c383449d64e322769b6432be29bc0620889c6feda9752eac5",
+      "bytes": 986716
+    },
+    {
+      "path": "app/v4_source_metadata.py",
+      "sha256": "99b7a892a22c358c26fedc56a57de3026e3ae853009d69ba9d416fb83d0e0aac",
+      "bytes": 12681
+    },
+    {
+      "path": "app/v4_dashboard.py",
+      "sha256": "591a901c7c18bcfa1b839ee2e1192df30a326dd04c8ff5c2db56bc9c5248d937",
+      "bytes": 19563
+    },
+    {
+      "path": "app/v4_sc_oauth.py",
+      "sha256": "388e2f0ab98019348cf98eb00f7c153f602fa73dbbb1a838ccffe6edaa584726",
+      "bytes": 3828
+    }
+  ]
+}

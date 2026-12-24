@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "product": "FreeDom-Analyzer-V4-Auto-Local-Update",
+  "baseline": "f2565b4dc847ef65a7a47df70eb37ed7ad13052800490066fc8ef1ea2fb1f6cb",
+  "new_manifest": "f4443e91208999d845e180bf03d8f19bbee5ee33d867393d1e2bca7fcdfe8e5b",
+  "files": [
+    {
+      "path": "app/v4_app.py",
+      "old_sha": "1b99b8c692473c817a3e5801b5db5923b025321ab053ba10215806bde9e08d4a",
+      "new_sha": "9ada08f380db3788297307fc9cc0a590ba655bda9e6009d8327acfc68ba1c9d5",
+      "bytes": 75616
+    },
+    {
+      "path": "app/v4_bootstrap.py",
+      "old_sha": "27b66427bc9d33db18c3ba15c646a6b2401af66f118f966f86aa19f96233bfbe",
+      "new_sha": "48ef288934729d4425e0571a90a566c3c55210305287cdbea2d2e7423f88b46e",
+      "bytes": 17519
+    },
+    {
+      "path": "app/v4_diagnostics.py",
+      "old_sha": "5aa6748b20511c79c95d9c7d8d31ef4f6852e633f657b643cd6afa523b0a88b5",
+      "new_sha": "6804610c8088181f9f7f8a05e301b10f0ca6660a06dffffd9dcff27c44f11506",
+      "bytes": 28031
+    },
+    {
+      "path": "app/v4_engine.py",
+      "old_sha": "3bff2232618a125053a04cb654e64d01d674dc803386fdf7b7faebf6dc3bbb09",
+      "new_sha": "498bf2b7a71f866f3e5df53996d242651943bcaeb2452d43c6fe36a12b6b0012",
+      "bytes": 102178
+    },
+    {
+      "path": "app/v4_source_metadata.py",
+      "old_sha": "99b7a892a22c358c26fedc56a57de3026e3ae853009d69ba9d416fb83d0e0aac",
+      "new_sha": "455d495dfc80cd808b909283c31d2a5752f1257a38bebbb12a52e992c6bae21d",
+      "bytes": 22852
+    },
+    {
+      "path": "app/v4_execution_provenance.py",
+      "old_sha": null,
+      "new_sha": "4f1ca213a490e91dbf5877228cd4b25fc0b89d44315e920c25ee3720daba71b3",
+      "bytes": 8435
+    },
+    {
+      "path": "app/v4_auto_inventory.py",
+      "old_sha": null,
+      "new_sha": "a81aa0d63e757aa3cbbdcff6024360679588fadbb81ff64f46101854c1dd7b46",
+      "bytes": 41364
+    },
+    {
+      "path": "app/v4_auto_ui.py",
+      "old_sha": null,
+      "new_sha": "2d06d8880e1713d336760a96e8c17be074a9a555f0c891469886738ae536044e",
+      "bytes": 20176
+    },
+    {
+      "path": "app/v4_transport_local.py",
+      "old_sha": null,
+      "new_sha": "b994d68691f4a683c3828da794cf70eec4a0fcf870ffc8fa905dcf0aefa0c5a5",
+      "bytes": 4107
+    }
+  ],
+  "state": []
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "product": "FreeDom-Analyzer-V4-Auto-Local-Update",
+  "baseline": "5f8c39f58baa5c10d9c07113c56736d930926cd4be3735948c8b944c9fb57518",
+  "new_manifest": "f4443e91208999d845e180bf03d8f19bbee5ee33d867393d1e2bca7fcdfe8e5b",
+  "files": [
+    {
+      "path": "app/v4_source_metadata.py",
+      "old_sha": "99b7a892a22c358c26fedc56a57de3026e3ae853009d69ba9d416fb83d0e0aac",
+      "new_sha": "455d495dfc80cd808b909283c31d2a5752f1257a38bebbb12a52e992c6bae21d",
+      "bytes": 22852
+    }
+  ],
+  "state": []
+}
